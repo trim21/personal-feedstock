@@ -84,7 +84,7 @@ about:
     sysroot and runtimes come with the toolchain, so a program built with it
     needs nothing but the operating system.
   license: Apache-2.0 WITH LLVM-exception AND LGPL-2.1-or-later AND GPL-2.0-only WITH Linux-syscall-note AND MPL-2.0 AND ZPL-2.1 AND MIT AND Zlib AND BSD-3-Clause
-  license_file: ${{ PREFIX }}/opt/xclang/share/licenses/
+  license_file: share/licenses/
 
 extra:
   recipe-maintainers:
