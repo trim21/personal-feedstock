@@ -13,12 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  conda:
-    uses: ./.github/workflows/_build_conda.yaml
-
   lint:
-    needs:
-      - conda
     runs-on: "ubuntu-26.04"
     steps:
       - uses: actions/checkout@v7.0.1
@@ -36,6 +31,11 @@ jobs:
       - run: dprint fmt
       - run: git diff --exit-code
       - uses: trim21/actions/prek@master
+
+  conda:
+    needs:
+      - lint
+    uses: ./.github/workflows/_build_conda.yaml
 
   pass:
     needs:
