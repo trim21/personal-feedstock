@@ -156,7 +156,11 @@ def open_rebuild_pr(name: str, version: str) -> None:
             "head": f"{FORK_OWNER}:{branch}",
             "base": repo["default_branch"],
             "body": (
-                f"Bump build number to rebuild {name} against {DEPENDENCY} {version}.\n\n"
+                f"Rebuild {name} with {DEPENDENCY} {version}.\n\n"
+                f"{name} parses target code with the `go/parser` of the Go toolchain "
+                f"it is built against, so rebuilding with {DEPENDENCY} {version} lets "
+                "it parse source that uses newer Go language features.\n\n"
+                "Build number bumped so a new build is produced.\n\n"
                 "Triggered by trim21/personal-feedstock."
             ),
         },
