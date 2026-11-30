@@ -15,4 +15,4 @@ you can find packages at this channel:
 |    mihomo    | 1.19.34  |   2   |
 |   promtool   |  3.16.0  |   0   |
 | rust-glancer |  0.5.2   |   0   |
-|    xclang    | 23.1.5.3 |   0   |
+|    xclang    | 23.1.6.1 |   0   |
