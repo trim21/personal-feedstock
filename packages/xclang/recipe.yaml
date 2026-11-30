@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "23.1.5.3"
+  version: "23.1.6.1"
   # Renovate tracks this repo's releases (.github/renovate.json)
   github_repo: clice-io/xclang
 
