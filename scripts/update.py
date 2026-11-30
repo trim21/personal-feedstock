@@ -1,9 +1,7 @@
 import hashlib
-import json
 import os
 import pathlib
 import re
-import subprocess
 from typing import Any
 
 import click
@@ -16,18 +14,6 @@ project_root = pathlib.Path(__file__).parent.parent
 client = httpx2.Client(follow_redirects=True, timeout=600.0)
 
 GITHUB_API = "https://api.github.com"
-
-TARGET_PLATFORMS = [
-    "linux-64",
-    "linux-aarch64",
-    "linux-ppc64le",
-    "linux-riscv64",
-    "linux-s390x",
-    "osx-64",
-    "osx-arm64",
-    "win-64",
-    "win-arm64",
-]
 
 
 def github_headers() -> dict[str, str]:
@@ -60,54 +46,17 @@ def latest_release(slug: str) -> tuple[str, str]:
     return tag, tag.removeprefix("v")
 
 
-def render_sources(recipe_file: pathlib.Path) -> dict[str, str]:
-    sources: dict[str, str] = {}
+def sync_sha256(package: str, recipe_content: str, recipe: dict[str, Any]) -> str:
+    version: str = recipe["context"]["version"]
+    url: str = recipe["source"]["url"].replace("${{ version }}", version)
+    sha256 = fetch_tarball_sha256(url)
 
-    for platform in TARGET_PLATFORMS:
-        result = subprocess.run(
-            [
-                "rattler-build",
-                "build",
-                "--render-only",
-                "--recipe",
-                str(recipe_file),
-                "--target-platform",
-                platform,
-            ],
-            check=False,
-            capture_output=True,
-            text=True,
-        )
-        if result.returncode != 0:
-            raise RuntimeError(
-                f"failed to render {recipe_file} for {platform}:\n{result.stderr}"
-            )
+    if sha256 == jmespath.search("source.sha256", recipe):
+        print(f"{package}: sha256 up to date for {version}")
+        return recipe_content
 
-        for output in json.loads(result.stdout):
-            for source in output["recipe"].get("source") or []:
-                if "url" in source and "sha256" in source:
-                    sources[source["url"]] = source["sha256"]
-
-    return sources
-
-
-def sync_sha256(package: str, recipe_content: str, recipe_file: pathlib.Path) -> str:
-    for url, old_sha256 in render_sources(recipe_file).items():
-        sha256 = fetch_tarball_sha256(url)
-
-        if sha256 == old_sha256:
-            print(f"{package}: sha256 up to date for {url}")
-            continue
-
-        if old_sha256 not in recipe_content:
-            raise RuntimeError(
-                f"{package}: sha256 {old_sha256} for {url} is not in the recipe"
-            )
-
-        print(f"{package}: sync sha256 for {url}")
-        recipe_content = recipe_content.replace(old_sha256, sha256)
-
-    return recipe_content
+    print(f"{package}: sync sha256 for {version}")
+    return update_object_patch(recipe_content, sha256, "source.sha256")
 
 
 def upgrade(recipe_content: str, recipe: dict[str, Any], slug: str) -> str:
@@ -151,7 +100,7 @@ def main(sync_sha: bool, packages: list[str]) -> None:
         recipe: dict[str, Any] = yaml.safe_load(recipe_content)
 
         if sync_sha:
-            new_content = sync_sha256(package, recipe_content, recipe_file)
+            new_content = sync_sha256(package, recipe_content, recipe)
         else:
             slug = repo_slug(recipe["about"]["repository"])
             new_content = upgrade(recipe_content, recipe, slug)
