@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "23.1.6.1"
+  version: "23.1.6.2"
   # Renovate tracks this repo's releases (.github/renovate.json)
   github_repo: clice-io/xclang
 
@@ -23,19 +23,19 @@ source:
   - if: target_platform == "linux-64"
     then:
       - url: https://github.com/clice-io/xclang/releases/download/${{ version }}/xclang-${{ version }}-x86_64-unknown-linux-gnu.tar.xz
-        sha256: 6d46d5fc5b56c88f2529d7318f886b3dfa790e384a8ec42dfbc33d58af10eb7e
+        sha256: 0d7cc2eb9c8345553c61367f9dfcb16d95c50e4ca54a36a955781818bfe66bef
   - if: target_platform == "linux-aarch64"
     then:
       - url: https://github.com/clice-io/xclang/releases/download/${{ version }}/xclang-${{ version }}-aarch64-unknown-linux-gnu.tar.xz
-        sha256: 95855cd6df44894f8c56f1907f940aa52d280664be1df6d27d2eca9df0b0b9b6
+        sha256: 1812bc4c9f3b1077aaf2bd8d5091cc47e5b15821470d6b56137d49cfec6d80e5
   - if: target_platform == "osx-64"
     then:
       - url: https://github.com/clice-io/xclang/releases/download/${{ version }}/xclang-${{ version }}-x86_64-apple-darwin.tar.xz
-        sha256: 9b41e751037bc6052631d036f78a8c6547d2ef63e20afba1ab5d161ae6345023
+        sha256: 78561855eb6d22b86018bc2c1f7fe6533e930bf763f709566e4f80bb7f290fab
   - if: target_platform == "osx-arm64"
     then:
       - url: https://github.com/clice-io/xclang/releases/download/${{ version }}/xclang-${{ version }}-aarch64-apple-darwin.tar.xz
-        sha256: 19f97a3ea9ccd09d0528fa748039b8039a2be7598511c968d823ecb761143bb4
+        sha256: 8fdd21d6594e80b6c3b55698e8cb137213258cc5dab67d8e2a522643dd5c74bb
 
 build:
   number: 0
