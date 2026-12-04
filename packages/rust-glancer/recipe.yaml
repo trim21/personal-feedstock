@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.5.2"
+  version: "0.5.3"
   # Renovate tracks this repo's releases (.github/renovate.json)
   github_repo: rust-glancer/rust-glancer
 
@@ -11,7 +11,7 @@ package:
 
 source:
   url: https://github.com/rust-glancer/rust-glancer/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: f54bfc2b7777edf80cdf363c9f40051419192a58b73a079adfaed34f313c7eec
+  sha256: d0deeffb5136e6bce4882c3cf2bcf2a6880d749ba1bf04f9274fbacc08b51d37
 
 build:
   number: 0
