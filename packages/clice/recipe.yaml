@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "1.0.0"
+  version: "1.2.0"
   # Renovate tracks this repo's releases (.github/renovate.json)
   github_repo: clice-io/clice
 
