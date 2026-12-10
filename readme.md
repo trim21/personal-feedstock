@@ -6,6 +6,20 @@ you can find packages at this channel:
 
 - <https://prefix.dev/channels/trim21-pkg>
 
+## install
+
+packages are also mirrored to an OCI channel on GitHub Container Registry, which pixi can consume directly:
+
+```shell
+pixi global install <package> --channel oci://ghcr.io/trim21/personal-feedstock/trim21-pkgs
+```
+
+or add it to a project:
+
+```shell
+pixi add <package> --channel oci://ghcr.io/trim21/personal-feedstock/trim21-pkgs
+```
+
 ## packages
 
 |   package    | version  | build |
