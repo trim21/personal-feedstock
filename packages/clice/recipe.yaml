@@ -16,7 +16,7 @@ source:
   tag: v${{ version }}
 
 build:
-  number: 0
+  number: 1
   # Bazel needs bash on Windows, and a short output root that a build script
   # cannot set up; the Windows binaries are cross-built on Linux upstream.
   skip:
@@ -39,8 +39,11 @@ build:
     # //:package is the release archive, clice/{bin/clice,lib/clang,clice.toml,LICENSE};
     # clice finds lib/clang from its own bin/ (clang::GetResourcesPath), so the
     # same layout works in $PREFIX.
-    - mkdir -p "${PREFIX}/lib" "${PREFIX}/share/clice" "${PREFIX}/share/licenses/clice"
+    # The docs sources ship as they are at this tag: agents read them from
+    # $PREFIX instead of docs.clice.io, which publishes main.
+    - mkdir -p "${PREFIX}/lib" "${PREFIX}/share/clice" "${PREFIX}/share/doc" "${PREFIX}/share/licenses/clice"
     - tar -xzf build/RelWithDebInfo/bin/clice.tar.gz -C "${PREFIX}" --strip-components=1 clice/bin clice/lib
+    - cp -a docs "${PREFIX}/share/doc/clice"
     - install -m644 docs/clice.toml "${PREFIX}/share/clice/clice.toml"
     - install -m644 LICENSE "${PREFIX}/share/licenses/clice/LICENSE"
 
@@ -59,6 +62,8 @@ tests:
           # the resource directory clice reads clang's headers from
           - test -n "$(ls -A "${PREFIX}/lib/clang")"
           - test -f "${PREFIX}/share/clice/clice.toml"
+          - test -f "${PREFIX}/share/doc/clice/en/index.md"
+          - test -f "${PREFIX}/share/doc/clice/zh/index.md"
 
 about:
   homepage: https://clice.io

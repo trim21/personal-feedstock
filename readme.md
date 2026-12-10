@@ -10,7 +10,7 @@ you can find packages at this channel:
 
 |   package    | version  | build |
 | :----------: | :------: | :---: |
-|    clice     |  1.2.0   |   0   |
+|    clice     |  1.2.0   |   1   |
 |    lfs-s3    |  0.3.0   |   0   |
 |    mihomo    | 1.19.34  |   2   |
 |   promtool   |  3.16.0  |   0   |
