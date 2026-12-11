@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "3.16.0"
+  version: "3.17.0"
   # Renovate tracks this repo's releases (.github/renovate.json)
   github_repo: prometheus/prometheus
 
@@ -11,7 +11,7 @@ package:
 
 source:
   url: https://github.com/prometheus/prometheus/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 2709a3bd43f9d15e0cecfc33ab473d011e2a69ab29265b91398cc1b8561403c0
+  sha256: a55fa2e4434299eea144768fa77a6eef0d3bda52db35927e5b2d48d9bf2383d1
 
 build:
   number: 0
