@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "3.16.0"
+  version: "3.17.0"
   # Renovate tracks this repo's releases (.github/renovate.json)
   github_repo: prometheus/prometheus
 
