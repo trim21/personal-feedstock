@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "1.19.34"
+  version: "1.19.35"
   # Renovate tracks this repo's releases (.github/renovate.json)
   github_repo: MetaCubeX/mihomo
 
@@ -11,7 +11,7 @@ package:
 
 source:
   url: https://github.com/MetaCubeX/mihomo/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: e3284a44f1052f1c454c90d418faa244516c2470bf232b455ea18fc4f5fa6028
+  sha256: e12ba99db5c0d551c32d1701e86e06827942c2e87e675570cdcffacc08fa5647
 
 build:
   number: 2
