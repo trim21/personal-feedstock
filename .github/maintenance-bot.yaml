@@ -17,14 +17,8 @@ pull_request_rules:
   - name: automatic merge
     conditions:
       - base == master
-      - or:
-          - approved-count >= 1
-          - label == ci:auto-merge
-          - label == automerge
-      - not:
-          and:
-            - head =* renovate/lockfile-maintenance-*
-            - created-at > 24h ago
+      - 'or(["approved-count >= 1", "label == ci:auto-merge", "label == automerge"])'
+      - 'not(and(["head =* renovate/lockfile-maintenance-*", "created-at > 24h ago"]))'
       - check[pass] == success
     actions:
       queue:
