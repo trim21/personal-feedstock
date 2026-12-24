@@ -26,7 +26,7 @@ pixi add <package> --channel oci://ghcr.io/trim21/personal-feedstock/trim21-pkgs
 | :----------: | :------: | :---: |
 |    clice     |  1.2.0   |   1   |
 |    lfs-s3    |  0.3.0   |   0   |
-|    mihomo    | 1.19.35  |   2   |
+|    mihomo    | 1.19.36  |   2   |
 |   promtool   |  3.17.0  |   0   |
 | rust-glancer |  0.6.0   |   0   |
 |    xclang    | 23.1.8.1 |   0   |
