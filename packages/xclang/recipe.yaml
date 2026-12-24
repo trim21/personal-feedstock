@@ -23,19 +23,19 @@ source:
   - if: target_platform == "linux-64"
     then:
       - url: https://github.com/clice-io/xclang/releases/download/${{ version }}/xclang-${{ version }}-x86_64-unknown-linux-gnu.tar.xz
-        sha256: ea62b4f6e3fc690e675bbe0eb02e8877cdb1265ab868855cedda01ac989659ac
+        sha256: 205b1361c81ab7e4373fc037dbf8579ce123d76e3e5a38ceb5139448c23d135a
   - if: target_platform == "linux-aarch64"
     then:
       - url: https://github.com/clice-io/xclang/releases/download/${{ version }}/xclang-${{ version }}-aarch64-unknown-linux-gnu.tar.xz
-        sha256: 10daa5bde4cde3187b2d871a52be9da78368e3d9c6c818cec371bfe16978aaf9
+        sha256: c29f92fadc6526e10d79d6a422fc9e415dcd673af93637061707470fea0e535f
   - if: target_platform == "osx-64"
     then:
       - url: https://github.com/clice-io/xclang/releases/download/${{ version }}/xclang-${{ version }}-x86_64-apple-darwin.tar.xz
-        sha256: 8c938e5677f7f0fb2aa0e3c794a6187474787a4a5a07b705a38871e5d9ccbc8a
+        sha256: 2acaf6e4447ddadf61ab7180ed7074a900b96c26e249838d401bc504cc31dbaf
   - if: target_platform == "osx-arm64"
     then:
       - url: https://github.com/clice-io/xclang/releases/download/${{ version }}/xclang-${{ version }}-aarch64-apple-darwin.tar.xz
-        sha256: 9839aca19e884d06a49fdc969da3280640efc554469bb2d401b3f3fc5d1a508a
+        sha256: b24c37eb18891c9cdb7edcb17a41b25762547cfbc459bfbda6902ee4fea0e0f8
 
 build:
   number: 0
