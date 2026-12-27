@@ -29,4 +29,4 @@ pixi add <package> --channel oci://ghcr.io/trim21/personal-feedstock/trim21-pkgs
 |    mihomo    | 1.19.36  |   2   |
 |   promtool   |  3.17.0  |   0   |
 | rust-glancer |  0.6.0   |   0   |
-|    xclang    | 23.1.8.1 |   0   |
+|    xclang    | 23.1.8.2 |   0   |
